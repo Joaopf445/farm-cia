@@ -1,0 +1,27 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: vendas-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/farmacia_vendas?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Sao_Paulo
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+servicos:
+  produto-service:
+    url: http://localhost:8081
+  cliente-service:
+    url: http://localhost:8082
+  notificacao-service:
+    url: http://localhost:8084
+
+logging:
+  level:
+    com.farmacia: DEBUG
